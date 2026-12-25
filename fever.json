@@ -1,0 +1,128 @@
+[
+  {
+    "start": 0,
+    "frames": 325,
+    "lines": [
+      [
+        0.8499773242630385,
+        4.304988662131519,
+        "Teploměr ukazuje skoro třicet devět, a přesto se pod dekou klepeš zimou."
+      ],
+      [
+        5.614965986394558,
+        2.9338775510204083,
+        "Proč by tělo vyrábělo další teplo, když už ho má tolik?"
+      ],
+      [
+        9.008843537414966,
+        3.7151927437641725,
+        "Rozhoduje i to, na jakou teplotu je právě nastavená regulace v mozku."
+      ]
+    ]
+  },
+  {
+    "start": 325,
+    "frames": 371,
+    "lines": [
+      [
+        0.6,
+        4.163718820861678,
+        "Při infekci vysílají imunitní buňky signální bílkoviny zvané cytokiny."
+      ],
+      [
+        5.223718820861678,
+        4.136054421768708,
+        "Ty mohou v buňkách mozkových cév podpořit tvorbu prostaglandinu E2."
+      ],
+      [
+        9.819773242630385,
+        4.857414965986394,
+        "Ten působí v hypotalamu, části mozku, která se podílí na řízení tělesné teploty."
+      ]
+    ]
+  },
+  {
+    "start": 696,
+    "frames": 421,
+    "lines": [
+      [
+        0.6,
+        5.00390022675737,
+        "Zlatá čára ukazuje novou cílovou teplotu. Modrá ukazuje, kolik má tělo právě teď."
+      ],
+      [
+        6.06390022675737,
+        6.069523809523809,
+        "Dokud je modrá níž, organismus se snaží zahřát. Cévy v kůži se stáhnou, aby unikalo méně tepla."
+      ],
+      [
+        12.59342403628118,
+        4.137278911564626,
+        "A rychlé mimovolní stahy svalů vytvářejí teplo navíc. To je zimnice."
+      ]
+    ]
+  },
+  {
+    "start": 1117,
+    "frames": 386,
+    "lines": [
+      [
+        0.6,
+        2.735827664399093,
+        "Ibuprofen dokáže tvorbu prostaglandinů omezit."
+      ],
+      [
+        3.795827664399093,
+        6.544172335600907,
+        "Dočasně brzdí enzym, kterému říkáme cyklooxygenáza. Na obrázku mu tyrkysová molekula obsadí aktivní místo."
+      ],
+      [
+        10.8,
+        4.475464852607709,
+        "Když ubývá prostaglandinu E2, cílová teplota se může zase snížit."
+      ]
+    ]
+  },
+  {
+    "start": 1503,
+    "frames": 361,
+    "lines": [
+      [
+        0.6,
+        4.584716553287982,
+        "Najednou je skutečná teplota nad novým cílem. I pod stejnou dekou ti začne být horko."
+      ],
+      [
+        5.6447165532879815,
+        3.6769614512471653,
+        "Kožní cévy se rozšíří a k povrchu přitéká víc teplé krve."
+      ],
+      [
+        9.781678004535147,
+        4.456598639455782,
+        "Objeví se pot. Když se odpařuje, odebírá kůži teplo a pomáhá tělo ochladit."
+      ]
+    ]
+  },
+  {
+    "start": 1864,
+    "frames": 478,
+    "lines": [
+      [
+        0.6,
+        6.5331519274376415,
+        "Prostaglandiny mají důležitou práci i v ledvinách. Při nedostatku tekutin pomáhají držet přívodnou cévu rozšířenou."
+      ],
+      [
+        7.593151927437642,
+        6.1341950113378685,
+        "Po ibuprofenu se může tato céva zúžit. Do ledvinného klubíčka se dostane méně krve a klesá filtrace."
+      ],
+      [
+        14.18734693877551,
+        3.9881179138321996,
+        "Proto při výrazné dehydrataci stoupá riziko akutního poškození ledvin."
+      ]
+    ]
+  }
+]

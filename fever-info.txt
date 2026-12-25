@@ -1,0 +1,35 @@
+;FFMETADATA1
+title=Proč je při horečce zima?
+album=Pro Elen • Horečka
+track=2/4
+comment=Výuková animace pro Elen. Hlas Piper Kasandra / Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz • https://creativecommons.org/licenses/by/4.0/ • Česká řeč syntetizovaná pro film.
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=325
+title=Horečka, a přitom zima?
+[CHAPTER]
+TIMEBASE=1/24
+START=325
+END=696
+title=Zpráva pro hypotalamus
+[CHAPTER]
+TIMEBASE=1/24
+START=696
+END=1117
+title=Proč se tělo třese?
+[CHAPTER]
+TIMEBASE=1/24
+START=1117
+END=1503
+title=Ibuprofen mění cíl
+[CHAPTER]
+TIMEBASE=1/24
+START=1503
+END=1864
+title=Jak se kůže ochlazuje?
+[CHAPTER]
+TIMEBASE=1/24
+START=1864
+END=2342
+title=Když chybí tekutiny

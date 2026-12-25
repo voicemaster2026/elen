@@ -1,0 +1,12 @@
+file 'clip-3-0.mp4'
+duration 15.833333333
+file 'clip-3-1.mp4'
+duration 15.125000000
+file 'clip-3-2.mp4'
+duration 15.916666667
+file 'clip-3-3.mp4'
+duration 16.416666667
+file 'clip-3-4.mp4'
+duration 17.166666667
+file 'clip-3-5.mp4'
+duration 17.083333333

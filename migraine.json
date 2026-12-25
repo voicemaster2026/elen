@@ -1,0 +1,128 @@
+[
+  {
+    "start": 0,
+    "frames": 355,
+    "lines": [
+      [
+        0.8499773242630385,
+        4.00984126984127,
+        "Představ si, že i obyčejné světlo z okna je najednou nesnesitelné."
+      ],
+      [
+        5.319818594104309,
+        3.5304308390022676,
+        "Při migréně může mozek zpracovávat smyslové podněty citlivěji."
+      ],
+      [
+        9.310249433106575,
+        4.660498866213152,
+        "Vedle bolesti hlavy se tak může objevit přecitlivělost na světlo i zvuk nebo nevolnost."
+      ]
+    ]
+  },
+  {
+    "start": 355,
+    "frames": 331,
+    "lines": [
+      [
+        0.6,
+        3.9598185941043083,
+        "Někteří lidé vidí klikatou čáru, která se pomalu rozšiřuje do stran."
+      ],
+      [
+        5.019818594104309,
+        4.593877551020408,
+        "Tahle zraková aura nejspíš souvisí s vlnou změněné aktivity ve zrakové kůře."
+      ],
+      [
+        10.073696145124716,
+        2.910793650793651,
+        "Většina lidí s migrénou ale auru vůbec nemívá."
+      ]
+    ]
+  },
+  {
+    "start": 686,
+    "frames": 399,
+    "lines": [
+      [
+        0.6,
+        3.5004988662131518,
+        "Podívej se na jemná nervová vlákna kolem cévy v mozkových obalech."
+      ],
+      [
+        4.560498866213152,
+        5.398866213151927,
+        "Jsou součástí trojklaného nervu. Při aktivaci mohou uvolnit látku se zkratkou CGRP."
+      ],
+      [
+        10.419365079365079,
+        5.389750566893424,
+        "Ta pomáhá zesílit bolestivou signalizaci. Vzruchy putují do mozkového kmene a dál do mozku."
+      ]
+    ]
+  },
+  {
+    "start": 1085,
+    "frames": 378,
+    "lines": [
+      [
+        0.6,
+        3.7500226757369615,
+        "Jak by šlo tenhle přenos ztlumit? Jednou z možností je sumatriptan."
+      ],
+      [
+        4.8100226757369615,
+        3.540408163265306,
+        "Na nervovém zakončení aktivuje určité serotoninové receptory."
+      ],
+      [
+        8.810430839002267,
+        6.1243537414965985,
+        "Tím může omezit uvolňování CGRP. Všimni si, že ze zakončení teď odchází méně zlatých částic."
+      ]
+    ]
+  },
+  {
+    "start": 1463,
+    "frames": 349,
+    "lines": [
+      [
+        0.6,
+        2.993061224489796,
+        "Podobné serotoninové receptory jsou i v cévní stěně."
+      ],
+      [
+        4.053061224489796,
+        5.491519274376417,
+        "Sumatriptan může vzácně vyvolat křeč věnčité tepny. K srdečnímu svalu pak proudí méně krve."
+      ],
+      [
+        10.004580498866213,
+        3.7210884353741496,
+        "Proto se nesmí používat například při ischemické chorobě srdeční."
+      ]
+    ]
+  },
+  {
+    "start": 1812,
+    "frames": 436,
+    "lines": [
+      [
+        0.6,
+        4.098321995464852,
+        "Rimegepant zasahuje o krok dál. Obsazuje přímo receptor pro CGRP."
+      ],
+      [
+        5.158321995464853,
+        5.201269841269841,
+        "Zlaté částice se mohou uvolnit, ale na obsazeném receptoru už svůj signál nepředají."
+      ],
+      [
+        10.819591836734693,
+        5.619183673469387,
+        "Jeden lék tak omezuje vysílání zprávy, druhý její příjem. U rimegepantu se může objevit nevolnost."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "start": 0,
+    "frames": 350,
+    "lines": [
+      [
+        0.8499773242630385,
+        5.363809523809524,
+        "Stačí projít kolem rozkvetlé louky. Začne tě svědit nos, slzí ti oči a pořád kýcháš."
+      ],
+      [
+        6.673786848072562,
+        4.056235827664399,
+        "Po léku na alergii se ti uleví, ale někdy by sis nejradši šla lehnout."
+      ],
+      [
+        11.190022675736962,
+        2.5987755102040815,
+        "Oba účinky spojuje jedna látka. Histamin."
+      ]
+    ]
+  },
+  {
+    "start": 350,
+    "frames": 410,
+    "lines": [
+      [
+        0.6,
+        5.4524263038548755,
+        "Při alergii na pyl už mohou být na žírné buňce připravené protilátky třídy IgE."
+      ],
+      [
+        6.512426303854875,
+        4.312743764172335,
+        "Při dalším setkání může pylový alergen propojit dvě sousední protilátky."
+      ],
+      [
+        11.285170068027211,
+        5.017233560090703,
+        "Buňka na to zareaguje uvolněním obsahu svých zrníček. Mezi uvolněnými látkami je histamin."
+      ]
+    ]
+  },
+  {
+    "start": 760,
+    "frames": 391,
+    "lines": [
+      [
+        0.6,
+        2.716190476190476,
+        "Histamin se váže mimo jiné na receptory H1."
+      ],
+      [
+        3.776190476190476,
+        5.489614512471656,
+        "Když podráždí citlivá nervová zakončení, může tě začít svědit nos a spustí se kýchání."
+      ],
+      [
+        9.725804988662132,
+        5.771700680272109,
+        "V drobných cévách se zvýší propustnost stěny. Tekutina proniká do okolní tkáně a sliznice otéká."
+      ]
+    ]
+  },
+  {
+    "start": 1151,
+    "frames": 422,
+    "lines": [
+      [
+        0.6,
+        5.223083900226757,
+        "Podívej se zblízka na jeden receptor. Může přecházet mezi aktivním a neaktivním stavem."
+      ],
+      [
+        6.283083900226758,
+        4.721043083900227,
+        "Histamin podporuje aktivní stav. Antihistaminikum naopak stabilizuje ten neaktivní."
+      ],
+      [
+        11.464126984126985,
+        5.324761904761905,
+        "Histamin může být v okolí pořád přítomný, ale jeho účinek přes tento receptor zeslábne."
+      ]
+    ]
+  },
+  {
+    "start": 1573,
+    "frames": 341,
+    "lines": [
+      [
+        0.6,
+        2.480907029478458,
+        "V mozku pomáhá histamin udržovat bdělost."
+      ],
+      [
+        3.540907029478458,
+        4.597551020408163,
+        "Starší léky na alergii, třeba difenhydramin, snadno procházejí z krve do mozku."
+      ],
+      [
+        8.598458049886622,
+        4.82031746031746,
+        "Když utlumí histaminový signál i tam, může se dostavit ospalost a zpomalit reakce."
+      ]
+    ]
+  },
+  {
+    "start": 1914,
+    "frames": 415,
+    "lines": [
+      [
+        0.6,
+        5.6656689342403626,
+        "Zkus porovnat obě poloviny obrázku. Fexofenadin proniká do mozku mnohem méně než difenhydramin."
+      ],
+      [
+        6.725668934240363,
+        4.234648526077097,
+        "Proto také obvykle méně uspává. I u něj se ale může objevit ospalost."
+      ],
+      [
+        11.42031746031746,
+        4.166077097505669,
+        "Pokud se cítíš ospalá, neřiď. Důležité je, kam až se lék v těle dostane."
+      ]
+    ]
+  }
+]

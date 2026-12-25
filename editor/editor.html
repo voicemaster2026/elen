@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mezi uzly · Editor šperků</title>
+<meta name="theme-color" content="#070e19">
+<style id="fonts">@@FONTS@@</style>
+<style>
+:root{color-scheme:dark;--ink:#faf3e6;--gold:#edc897;--line:#c3d6e42f;--bg:#060e18;--sub:#b1c2d0;--serif:CG,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.53 Manrope,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 86% 0%,#172b41,transparent 58%),var(--bg)}
+button,a,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;border:1px solid #536274;border-radius:8px;background:#08121f;resize:vertical}
+button,a{cursor:pointer;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;font-size:.92rem;font-weight:600;line-height:1.26;border:1px solid #aebfce69;border-radius:34px;background:#0a152330;text-decoration:none}
+button:hover,a:hover{border-color:var(--gold);color:var(--gold);background:#263449}
+button:disabled{opacity:.42;pointer-events:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{font:500 clamp(3rem,5vw,5.1rem)/1.04 var(--serif);letter-spacing:-.043em}
+i,.gold{color:var(--gold)}
+h2{font-size:clamp(2.35rem,4vw,3.8rem)}
+.wrap{max-width:1390px;padding-inline:5%;margin:auto}
+header{border-bottom:1px solid var(--line);background:#060d16ad}
+.bar,.actions,.row,.title,.tools,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row,.title,.tools,.foot{justify-content:space-between}
+.bar{padding-block:20px}
+.logo{font:500 2.2rem/1 var(--serif);display:flex;align-items:center;gap:12px;letter-spacing:-.045em;white-space:nowrap}
+.logo svg{width:46px;height:46px;stroke:none;color:var(--gold)}
+.main{background:linear-gradient(115deg,#ffe4bb,#e6b781);color:#18202a;border-color:transparent}
+.main:hover{background:#ffdfae;color:#050810}
+.title{padding-block:50px 38px;align-items:end;gap:20px}
+.tag{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.tag:before{content:"";width:31px;height:1px;background:var(--gold)}
+small,.muted,.tip{font-size:.88rem;color:var(--sub)}
+#source{overflow-wrap:anywhere;margin-top:12px;max-width:70ch}
+#info{margin-top:5px;font-size:.91rem;color:var(--gold)}
+.tools{border-block:1px solid var(--line);padding-block:18px;margin-bottom:28px;gap:20px}
+.tools .actions{gap:20px}
+.tools label{display:flex;align-items:center;gap:12px;font-size:.89rem}
+select{margin:0;width:auto;border-radius:24px;padding:10px 15px}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+article{min-width:0;position:relative;background:linear-gradient(145deg,#132638,#0b1522);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.photo{width:100%;aspect-ratio:1.25;display:block;padding:0;border:0;border-radius:0;background:#050914;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.photo:hover img{transform:scale(1.035)}
+.text{padding:18px 22px 21px}
+h3{font-size:2.55rem;color:var(--ink);overflow-wrap:anywhere}
+article p{overflow-wrap:anywhere;color:var(--sub);margin-block:5px 16px}
+article strong{color:var(--gold);font-size:.94rem}
+article .row{border-top:1px solid var(--line);padding-top:16px}
+.edit{border-color:#eac48c99;color:var(--gold);padding:10px 19px}
+.remove,.small{border:0;background:none;color:var(--sub);font-size:.86rem;padding-inline:7px}
+.remove:hover{color:#ffb8a6;background:#70332e30}
+.foot{padding-block:28px 42px;gap:20px}
+details{border-block-start:1px solid var(--line);padding:22px 0;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink)}
+details p{max-width:76ch;padding:12px 0 2px}
+dialog{background:#0b1826;color:var(--ink);padding:0;width:min(940px,96%);max-width:100%;max-height:95dvh;border:1px solid #aab8ca5c;border-radius:16px}
+dialog::backdrop{background:#02060fbe;backdrop-filter:blur(8px)}
+body:has(dialog[open]){overflow:hidden}
+form{padding:26px 30px}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:25px;padding-block:22px}
+label{display:block;font-weight:600;font-size:.93rem}
+.fields{display:grid;gap:14px;min-width:0}
+.close{width:44px;padding:0}
+#drop{position:relative;display:grid;place-items:center;aspect-ratio:4/5;width:100%;overflow:hidden;border:1px dashed #e2c29699;background:#07101a;border-radius:11px;text-align:center;padding:0;min-height:200px}
+#drop.over{border-color:var(--gold);background:#2c4660;box-shadow:0 0 0 3px var(--gold)}
+#drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#drop .hint{display:grid;justify-items:center;gap:12px;line-height:1.5;padding:16px}
+.hint svg{height:46px;width:46px;stroke-width:1;color:var(--gold)}
+#swap{position:absolute;bottom:15px;background:#07101ad9;border-radius:28px;padding:10px 16px;border:1px solid #ffffff44}
+#photoNote{padding-top:9px}
+#variants{padding:16px 0}
+#variants summary{font-weight:600;color:var(--gold)}
+#variants summary small{margin-left:8px;font-weight:400}
+#variants p{padding:8px 0 13px}
+.variant{display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr) auto auto;gap:14px;padding-block:9px;border-top:1px solid var(--line)}
+.variant img{display:block;width:52px;height:58px;object-fit:cover;border-radius:6px}
+.variant b,.variant small{display:block}.variant b{font-size:.94rem;color:var(--ink)}
+.variant button{padding:8px 13px;font-size:.86rem}
+.variant .remove{padding:8px}
+.variant .remove:disabled{opacity:0}
+.variant small{font-size:.81rem}
+@media(max-width:515px){.variant{gap:7px;grid-template-columns:43px minmax(0,1fr) auto auto}.variant img{width:43px;height:51px}.variant button{padding:9px}.variant b{font-size:.87rem}.variant .remove{font-size:.82rem;padding:3px}}
+#warning{color:#ffbdaf}
+#preview{width:min(97vw,1760px);height:94dvh;overflow:hidden}
+#preview[open]{display:flex;flex-direction:column}
+#preview .row{padding:11px 20px}
+iframe{width:100%;flex:1;background:var(--bg);border:none;min-height:0}
+#info[role=alert]{color:#ffb49f}
+#transfer{padding:28px;width:min(94%,560px)}
+#transfer ol{padding-left:22px;color:var(--sub)}
+#transfer li{margin-block:12px}
+#connection{padding:15px 5%;font-size:.92rem;color:var(--gold);background:#091728;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#connection a{margin-left:10px;padding:4px 8px;min-height:32px;border:0;text-decoration:underline}
+#connection[role=alert]{color:#ffb8a6}
+@media(max-width:980px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:16px}.actions{gap:8px}}
+@media(max-width:750px){
+.bar,.title{align-items:flex-start;flex-direction:column}.title{padding-block:30px}
+.bar .actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.bar .actions .main{grid-column:span 2}
+button{padding-inline:13px;font-size:.9rem}.split{grid-template-columns:1fr}.text{padding:15px}
+#drop{max-height:310px;max-width:248px;margin:auto}form{padding:18px}.formFoot{padding-top:12px;position:sticky;bottom:0;background:#0b1826;padding-bottom:12px}
+#list{gap:16px}article .row{gap:3px}.tools{align-items:flex-start}
+.tools label{flex-wrap:wrap}.tools select{max-width:100%}input,select,textarea{font-size:16px}
+}
+@media(max-width:585px){#list{grid-template-columns:1fr}.tools,.tools .actions{gap:10px}.bar .actions button{padding-inline:7px}.photo{aspect-ratio:1.15}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+@@KNOT@@
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 13-13 5 5-13 13-6 1zm10-10 5 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v4M3 19h16l3-7H6z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="picIcon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-4 3 2 5-5 6 6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<div class="logo"><svg aria-hidden="true"><use href="#knot"/></svg><span>Mezi <i>uzly</i></span></div>
+<div class="actions">
+<button id="open"><svg><use href="#folder"/></svg>Otevřít web</button>
+<button id="show"><svg><use href="#eye"/></svg>Náhled</button>
+<button id="export"><svg><use href="#down"/></svg>Stáhnout web</button>
+<button id="publish" class="main">Aktualizovat web</button>
+</div></div></header>
+<div id="connection" role="status" hidden></div>
+<main class="wrap">
+<div class="title">
+<div><p class="tag">Editor šperků</p><h1>Moje <i>kolekce</i></h1>
+<p id="source" class="muted"></p><p id="info" role="status" aria-live="polite"></p>
+</div>
+<button class="main" id="add"><svg><use href="#plus"/></svg>Přidat šperk</button>
+</div>
+<div class="tools"><div class="actions">
+<label for="themePicker">Výchozí motiv <select id="themePicker"><option value="cosmic">Vesmírný</option><option value="psychedelic">Psychedelický</option><option value="tea">Čajový</option><option value="art">Umělecký</option><option value="tide">Pobřežní</option></select></label>
+<span id="count" class="muted"></span>
+</div><span class="tip" id="state"></span></div>
+<section id="list" aria-label="Šperky v kolekci"></section>
+<div class="foot"><p class="muted">Chceš pokračovat příště? Stáhni web a přes <b>Otevřít web</b> sem načti jeho poslední verzi.</p><button id="backup" class="edit"><svg><use href="#down"/></svg>Stáhnout web</button></div>
+<details><summary>Jak se editor používá?</summary>
+<p>Začni rovnou s lehkou verzí. Chceš oba filmy a původní PDF? Ještě před úpravami otevři soubor <b>Mezi-uzly.html</b> nebo <b>Mezi-uzly-motivy.html</b>. Obsah PDF a filmů zůstane stejný, i když později změníš nabídku.</p>
+<p>Pro nový šperk vyber fotku a napiš, co je na něm jedinečné. Editor zmenší fotografii jen pro web, originál ti zůstane. Základní fotka slouží i pro detail. Pod formulářem můžeš ke každému motivu přiřadit jinou fotku na kartu. Když vyměníš základní fotku původního šperku, přestane se používat jeho stará ilustrace.</p>
+<p>Přes Náhled si zkontroluj výsledek. Stáhnout web vytvoří soubor pro použití bez internetu. Aktualizovat web po potvrzení v online editoru zveřejní celou nabídku včetně fotek a zvoleného motivu. Filmy a katalog se tím nemění.</p>
+</details>
+</main>
+<input type="file" id="file" accept=".html,.htm,text/html" hidden>
+<dialog id="transfer" aria-labelledby="moveTitle">
+<div class="row"><h2 id="moveTitle">Aktualizovat web</h2><button class="close" id="exitTransfer" aria-label="Zavřít"><svg><use href="#close"/></svg></button></div>
+<ol><li>Stáhni si aktuální verzi kolekce do počítače.</li>
+<li>Otevři online editor a přihlas se. Počkej, až se načte zveřejněná kolekce.</li>
+<li>Přes <b>Otevřít web</b> vyber právě stažený soubor HTML. Zkontroluj náhled a potvrď <b>Aktualizovat web</b>.</li></ol>
+<div class="actions"><button id="takeCopy" class="main">Stáhnout web</button><a id="editorLink" target="_blank" rel="noopener noreferrer">Online editor</a></div>
+<p id="transferStatus" role="status"></p>
+</dialog>
+<dialog id="piece" aria-labelledby="heading">
+<form id="form">
+<div class="row"><h2 id="heading"></h2><button class="close" type="button" aria-label="Zavřít" id="discard"><svg><use href="#close"/></svg></button></div>
+<div class="split">
+<div>
+<button id="drop" type="button"><span class="hint"><svg><use href="#picIcon"/></svg>Vyber nebo přetáhni fotku<br>JPG, PNG nebo WebP</span><img hidden id="image" alt="Náhled fotografie na kartě"><span id="swap" hidden>Změnit fotku</span></button>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+<p id="photoNote" class="tip" aria-live="polite"></p>
+</div>
+<div class="fields">
+<label>Název šperku<input id="name" required maxlength="65" placeholder="Např. Tichá hladina"></label>
+<label>Typ šperku<input id="category" required maxlength="95" placeholder="Např. Náhrdelník s přívěskem"></label>
+<label>Materiály a popis<textarea id="body" required rows="4" maxlength="1600" placeholder="Co jsi použila, jak je šperk velký a čím je pro tebe zvláštní?"></textarea></label>
+<label>Cena <small>· nepovinná</small><input id="price" maxlength="45" placeholder="Např. 890 Kč"></label>
+<label>Popis fotky <small>· pro čtečky obrazovky</small><input id="alt" maxlength="250" placeholder="Např. Modrý kámen v béžovém výpletu"></label>
+</div></div>
+<details id="variants">
+<summary>Fotky pro jednotlivé motivy <small id="customCount"></small></summary>
+<p class="tip">Vlastní fotka se ukáže na kartě jen v daném motivu. Bez ní se použije základní fotka nebo původní vizualizace šperku. V detailu vždy zůstává základní fotka.</p>
+<input type="file" id="variantFile" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+<div id="variantsList"></div>
+<p class="tip" id="variantStatus" role="status"></p>
+</details>
+<p role="alert" id="warning"></p>
+<div class="row formFoot"><button type="button" id="cancel">Zrušit</button><button type="submit" class="main" id="save">Uložit do kolekce</button></div>
+</form>
+</dialog>
+<dialog id="preview" aria-label="Náhled webu"><div class="row"><span>Náhled webu</span><button id="hide" class="close" aria-label="Zavřít náhled"><svg><use href="#close"/></svg></button></div><iframe sandbox="allow-scripts" title="Mezi uzly"></iframe></dialog>
+<script type="text/plain" id="themes-source">/*__THEMES_SCRIPT__*/</script>
+<script type="application/json" id="base">@@BASE@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {starter,template}=JSON.parse(el("base").textContent);
+const fields=['name','category','body','price','alt'];
+const themes=Array.from(el('themePicker').options,o=>o.value);
+const host='https://mezi-uzly-makrame.bluishcompass32.chatgpt.site';
+const online=location.origin===host && location.protocol==='https:';
+const known=new Map();
+let revision='', publishing=false;
+let data=starter, dirty=false, modified=false, pending=false, loading=false, seq=0, draft, current=-1;
+function status(message,error=false){
+  el('info').setAttribute('role',error?'alert':'status');
+  el('info').textContent=message;
+}
+function changed(){
+  dirty=true;
+  el('state').textContent='Neuložené změny';
+  el('state').classList.add('gold');
+  status(online&&revision?'Zkontroluj náhled a zvol Aktualizovat web nebo si stáhni kopii.':'Pro uložení všech změn zvol Stáhnout web.');
+}
+window.addEventListener('beforeunload',event=>{
+  if(dirty||modified||pending||publishing){event.preventDefault();event.returnValue=true;}
+});
+function append(node,tag,text,classes){
+  const child=document.createElement(tag);
+  if(classes)child.className=classes;
+  if(text)child.textContent=text;
+  node.append(child);return child;
+}
+function list(){
+  const target=el('list');
+  target.replaceChildren();
+  el('count').textContent='Počet šperků · '+data.pieces.length;
+  data.pieces.forEach((p,i)=>{
+    const card=append(target,'article');
+    const cover=append(card,'button','','photo');
+    const img=append(cover,'img');
+    img.src=p.src;img.alt=p.alt;img.loading='lazy';
+    if(p.key==='babi-leto')img.style.objectPosition='50% 72%';
+    cover.setAttribute('aria-label','Upravit '+p.name);
+    const text=append(card,'div','','text');
+    append(text,'h3',p.name);
+    append(text,'p',p.category);
+    if(p.price)append(text,'p',p.price,'gold');
+    const actions=append(text,'div','','row');
+    const edit=append(actions,'button','','edit');
+    edit.innerHTML='<svg aria-hidden="true"><use href="#pen"/></svg> Upravit';
+    edit.onclick=cover.onclick=()=>editor(i);
+    const del=append(actions,'button','Odebrat','remove');
+    del.setAttribute('aria-label','Odebrat '+p.name);
+    del.onclick=()=>{
+      if(data.pieces.length===1){alert('V kolekci musí zůstat alespoň jeden šperk. Nejdřív přidej nový.');return;}
+      if(!confirm('Odebrat šperk „'+p.name+'“ z kolekce?'))return;
+      data.pieces.splice(i,1);changed();list();
+    };
+  });
+}
+function load(bundle,label){
+  data=bundle;dirty=false;
+  el('themePicker').value=data.theme;
+  el('state').classList.remove('gold');
+  el('state').textContent='Bez úprav';
+  const full=data.media.film && data.media.original;
+  el('source').textContent=label+' · '+(full?'kopie s filmy':'kopie bez filmů')+(data.media.pdf?' a původním PDF':' a PDF');
+  status(online?'Změny se zveřejní až po potvrzení Aktualizovat web.':full?'Fotky, filmy a původní katalog zůstanou součástí webu.':'Pro verzi s filmy otevři před úpravami původní Mezi-uzly.html.');
+  list();
+}
+el('themePicker').onchange=()=>{data.theme=el('themePicker').value;changed();};
+function editor(i){
+  if(loading)return;
+  current=i;
+  draft=i<0?{src:'',art:'',key:'sperk-'+Date.now().toString(36)}:{...data.pieces[i]};
+  draft.variants={...draft.variants};
+  el('form').reset();
+  el('variants').open=false;
+  el('variantStatus').textContent='';
+  fields.forEach(id=>el(id).value=draft[id]||'');
+  el('heading').textContent=i<0?'Nový šperk':'Upravit šperk';
+  el('warning').textContent='';
+  el('image').style.objectPosition=draft.key==='babi-leto'?'50% 72%':'center';
+  modified=false;
+  photoView();
+  el('piece').showModal();el('piece').scrollTop=0;
+}
+el('add').onclick=()=>editor(-1);
+function photoView(){
+  variantsView();
+  el('image').hidden=el('swap').hidden=!draft.src;
+  if(draft.src)el('image').src=draft.src;
+  else el('image').removeAttribute('src');
+  el('photoNote').textContent=draft.src?'Na kartě se fotka ořízne. V detailu bude celá.':'Lze vložit i ze schránky.';
+}
+function variantsView(){
+  el('customCount').textContent='Vlastní fotky · '+Object.keys(draft.variants).length+' z '+themes.length;
+  const rows=el('variantsList');
+  rows.replaceChildren();
+  for(const opt of el('themePicker').options){
+    const key=opt.value, name=opt.textContent, src=draft.variants[key];
+    const row=append(rows,'div','','variant');
+    row.dataset.theme=key;
+    const img=append(row,'img');
+    img.alt='';
+    if(src||draft.src)img.src=src||draft.src;
+    const desc=append(row,'div');
+    append(desc,'b',name);
+    append(desc,'small',src?'Vlastní fotka':draft.art&&key==='cosmic'?'Původní ilustrace':draft.src?'Výchozí obrázek':'Bez fotky');
+    if(!src&&draft.art&&key==='cosmic')img.src=draft.art;
+    const button=append(row,'button',src?'Změnit':'Vybrat','edit');
+    button.type='button';
+    button.setAttribute('aria-label',button.textContent+' fotku pro motiv '+name);
+    button.onclick=()=>{
+      const input=el('variantFile');
+      input.dataset.key=key;
+      input.click();
+    };
+    const remove=append(row,'button','Smazat','remove');
+    remove.type='button';remove.disabled=!src;
+    remove.setAttribute('aria-label','Smazat variantu pro motiv '+name);
+    remove.onclick=()=>{
+      if(pending)return;
+      delete draft.variants[key];modified=true;
+      el('variantStatus').textContent=name+' · Vlastní fotka odebrána.';
+      variantsView();
+    };
+  }
+}
+el('variantFile').onchange=e=>{
+  takePhoto(e.target.files[0],e.target.dataset.key);
+  e.target.value='';
+};
+el('form').oninput=()=>{modified=true;};
+function leave(){
+  if((modified||pending)&&!confirm('Zavřít bez uložení změn šperku?'))return;
+  seq++;pending=modified=false;el('save').disabled=false;
+  el('piece').close();
+}
+el('piece').oncancel=e=>{e.preventDefault();leave();};
+el('cancel').onclick=el('discard').onclick=leave;
+el('drop').onclick=()=>el('photo').click();
+el('photo').onchange=e=>{takePhoto(e.target.files[0]);e.target.value='';};
+el('piece').addEventListener('paste',e=>{
+  if(e.clipboardData?.files.length){e.preventDefault();takePhoto(e.clipboardData.files[0]);}
+});
+for(const evt of ['dragover','drop'])document.addEventListener(evt,e=>{
+ if(!Array.from(e.dataTransfer?.types||[]).includes('Files'))return;
+ e.preventDefault();
+ if(el('preview').open||loading)return;
+ if(el('piece').open)el('drop').classList.toggle('over',evt==='dragover');
+ if(evt!=='drop')return;
+ const f=e.dataTransfer.files[0];if(!f)return;
+ if(!el('piece').open){
+    if(/\.html?$/i.test(f.name)){openFile(f);return;}
+    editor(-1);
+ }
+ takePhoto(f,e.target.closest?.('.variant')?.dataset.theme||'');
+});
+el('drop').ondragleave=()=>el('drop').classList.remove('over');
+async function takePhoto(file,variant=''){
+ if(!file)return;
+ const token=++seq;
+ const label=variant?el('themePicker').options[themes.indexOf(variant)].textContent+' · ':'';
+ const note=el(variant?'variantStatus':'photoNote');
+ let url;
+ pending=true;el('save').disabled=true;el('warning').textContent='';
+ note.textContent=label+'Připravuji fotku pro web…';
+ try{
+   if(!/^image\/(jpeg|png|webp|avif)$/i.test(file.type))throw Error();
+   const image=new Image();
+   image.src=url=URL.createObjectURL(file);
+   await image.decode();
+   if(token!==seq)return;
+   const scale=Math.min(1,(variant?1300:1800)/Math.max(image.naturalWidth,image.naturalHeight));
+   const cv=document.createElement('canvas');
+   cv.width=Math.max(1,Math.round(image.naturalWidth*scale));
+   cv.height=Math.max(1,Math.round(image.naturalHeight*scale));
+   const ctx=cv.getContext('2d');
+   ctx.fillStyle='#07111d';ctx.fillRect(0,0,cv.width,cv.height);
+   ctx.imageSmoothingQuality='high';
+   ctx.drawImage(image,0,0,cv.width,cv.height);
+   const src=cv.toDataURL('image/jpeg',.88);
+   if(!src.startsWith('data:image/jpeg;base64,'))throw Error();
+   modified=true;
+   if(variant){
+     draft.variants[variant]=src;
+     variantsView();
+   }else{
+     draft.src=src;draft.art='';
+     if(draft.alt===el('alt').value)el('alt').value='';
+     photoView();
+     el('variantStatus').textContent=Object.keys(draft.variants).length?'Fotky pro jednotlivé motivy se nezměnily.':'';
+   }
+   note.textContent=label+cv.width+' × '+cv.height+' px · '+Math.ceil(src.length*.75/1024)+' kB'+(variant?'':' · Celou fotku uvidíš v detailu.');
+ }catch{
+   if(token!==seq)return;
+   photoView();el('variantStatus').textContent='';el('warning').textContent=label+'Fotku se nepodařilo načíst. Zkus menší soubor JPG, PNG nebo WebP.';
+ }finally{
+   if(url)URL.revokeObjectURL(url);
+   if(token===seq){pending=false;el('save').disabled=false;}
+ }
+}
+el('form').onsubmit=e=>{
+ e.preventDefault();
+ if(pending)return;
+ if(!draft.src){el('warning').textContent='Nejdřív vyber fotku šperku.';el('drop').focus();return;}
+ for(const id of fields){
+   draft[id]=el(id).value.trim();
+   if(el(id).required&&!draft[id]){el(id).focus();el('warning').textContent='Doplň prosím prázdné pole.';return;}
+ }
+ if(!draft.alt)draft.alt=draft.name+' · '+draft.category;
+ if(/^\d{1,12}([,.]\d{1,2})?$/.test(draft.price))draft.price+=' Kč';
+ if(current<0)data.pieces.unshift(draft);else data.pieces[current]=draft;
+ modified=false;el('piece').close();changed();list();
+ el('list').children[Math.max(0,current)].scrollIntoView({block:'nearest'});
+};
+
+// Imported pages are only read as text. Never use their markup, scripts or styles.
+function bundleFrom(source){
+ const marker='<script id="meziuzly-data" type="application/json">';
+ const start=source.indexOf(marker);
+ let value;
+ if(start>=0){
+   const stop=source.indexOf('</scr'+'ipt>',start+marker.length);
+   if(stop<0)throw Error();
+   value=JSON.parse(source.slice(start+marker.length,stop));
+ }else{
+   const begin=source.indexOf('const pieces=[');
+   const end=source.indexOf('const $=q=>',begin);
+   if(begin<0||end<0||!source.includes('Mezi uzly'))throw Error();
+   const pieces=source.slice(begin,end).split(/\r?\n/).filter(s=>s.startsWith("{key:'")).map(row=>{
+     const record={price:''};
+     for(const m of row.matchAll(/(key|art|src|name|category|alt|body):'([^']*)'/g))record[m[1]]=m[2];
+     return record;
+   });
+   const films=source.match(/data:video\/mp4;base64,[a-z0-9+/=]+/gi);
+   if(pieces.length!==3||films?.length!==2)throw Error();
+   const hero=source.match(/<figure class="eclipse"><img src="([^"]+)"/)[1];
+   const pdf=source.match(/href="(data:application\/pdf;base64,[^"]+)"/)[1];
+   const story=source.match(/<img src="([^"]+)" alt="Původní fotografie Půlnoci/)[1];
+   value={version:1,pieces,theme:'cosmic',media:{hero,story,pdf,original:films[0],film:films[1]}};
+ }
+ return validate(value);
+}
+function validate(value){
+ if(value.version!==1||!Array.isArray(value.pieces)||!value.pieces.length||!themes.includes(value.theme))throw Error();
+ function media(s,type,optional=true){
+   if(optional&&s==='')return '';
+   if(typeof s!=='string')throw Error();
+   const ok=type==='picture'?/^data:image\/(?:webp|jpeg|png);base64,/.test(s):s.startsWith('data:'+type+';base64,');
+   if(!ok||!/^[a-zA-Z0-9+/]+={0,2}$/.test(s.slice(s.indexOf(',')+1)))throw Error();
+   return s;
+ }
+ const keys=new Set();
+ const pieces=value.pieces.map(p=>{
+   if(typeof p.key!=='string'||!/^[a-z0-9-]{1,100}$/.test(p.key)||keys.has(p.key))throw Error();
+   keys.add(p.key);
+   const clean={key:p.key,src:media(p.src,'picture',false),art:media(p.art,'picture'),variants:{}};
+   for(const theme of themes){
+     if(p.variants?.[theme])clean.variants[theme]=media(p.variants[theme],'picture',false);
+   }
+   for(const id of fields){
+      if(typeof p[id]!=='string'||p[id].length>el(id).maxLength)throw Error();
+      clean[id]=p[id];
+   }
+   return clean;
+ });
+ const m=value.media;
+ return {version:1,theme:value.theme,pieces,media:{hero:media(m.hero,'picture',false),story:media(m.story,'picture'),pdf:media(m.pdf,'application/pdf'),film:media(m.film,'video/mp4'),original:media(m.original,'video/mp4')}};
+}
+async function openFile(f){
+ if(!f||loading||dirty&&!confirm('Otevřením jiného webu přijdeš o změny, které jsi nestáhla. Pokračovat?'))return;
+ loading=true;
+ document.querySelector('main').inert=true;
+ document.querySelector('header').inert=true;
+ status('Načítám kolekci z počítače…');
+ try{
+   const next=bundleFrom(await f.text());
+   load(next,f.name);
+   if(online&&revision)connection('Načteno z počítače. Aktualizace nahradí celou zveřejněnou kolekci.');
+ }catch{
+   status('Tenhle soubor nemohu otevřít. Vyber původní web Mezi uzly nebo HTML stažené z editoru.',true);
+ }finally{
+   loading=false;
+   document.querySelector('main').inert=false;
+   document.querySelector('header').inert=false;
+ }
+}
+el('open').onclick=()=>el('file').click();
+el('file').onchange=e=>{openFile(e.target.files[0]);e.target.value='';};
+function website(){
+ const encoded=JSON.stringify(data).replaceAll('<','\\u003c');
+ const extra='<script>window.initialTheme='+JSON.stringify(data.theme)+';\n'+el('themes-source').textContent+'\n</scr'+'ipt>';
+ return template.replace('@@fonts@@',()=>el('fonts').textContent).replace('</body>',()=>extra+'</body>').replace('@@data@@',()=>encoded);
+}
+el('show').onclick=()=>{
+ const preview=el('preview');
+ preview.querySelector('iframe').srcdoc=website();
+ preview.showModal();
+};
+el('hide').onclick=()=>el('preview').close();
+el('preview').onclose=()=>el('preview').querySelector('iframe').removeAttribute('srcdoc');
+el('export').onclick=el('backup').onclick=()=>{
+ const blob=new Blob([website()],{type:'text/html;charset=utf-8'});
+ const link=document.createElement('a');
+ link.download='Mezi-uzly.html';link.href=URL.createObjectURL(blob);
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),90000);
+ dirty=false;
+ el('state').classList.remove('gold');
+ el('state').textContent='Poslední export · '+(blob.size/1e6).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' MB';
+ status('Stahování bylo zahájeno. Než editor zavřeš, zkontroluj stažený soubor.');
+};
+el('editorLink').href=host+'/editor';
+el('exitTransfer').onclick=()=>el('transfer').close();
+el('takeCopy').onclick=()=>{
+   el('export').onclick();
+   el('transferStatus').textContent='Zkontroluj stažený soubor. Pak pokračuj v online editoru.';
+};
+function connection(message,error=false,link=''){
+  const bar=el('connection');
+  bar.hidden=false;
+  bar.setAttribute('role',error?'alert':'status');
+  bar.textContent=message;
+  if(link){
+    const a=append(bar,'a',link==='/'?'Otevřít web':'Znovu otevřít editor');
+    a.href=host+link;a.target='_blank';a.rel='noopener noreferrer';
+  }
+}
+function lock(on){
+  loading=on;
+  document.querySelector('header').inert=on;
+  document.querySelector('main').inert=on;
+  el('publish').disabled=on||!revision;
+}
+async function request(path,body=null,type='application/json'){
+  const init={credentials:'same-origin',cache:'no-store',mode:'same-origin',redirect:'error'};
+  if(body!==null)Object.assign(init,{method:'POST',body,headers:{'Content-Type':type,'X-Mezi-Uzly':'1'}});
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(),60000);
+  try{
+    const r=await fetch(path,{...init,signal:ctl.signal});
+    if(r.status===409){
+      revision='';
+      throw Error('Web se mezitím změnil. Ulož si místní kopii, otevři aktuální editor a porovnej změny.');
+    }
+    if(r.status===401||r.status===403){
+      revision='';
+      throw Error('Je potřeba se znovu přihlásit. Stáhni si kopii před otevřením editoru.');
+    }
+    if(r.ok&&type==='photo')return await r.blob();
+    const value=await r.json().catch(()=>null);
+    if(!r.ok||!value)throw Error(value?.error||'Server nevrátil platná data. Zkus se znovu přihlásit.');
+    return value;
+  }finally{clearTimeout(timer);}
+}
+function local(url){
+  if(typeof url!=='string'||!url.startsWith('/')||url.startsWith('//')||new URL(url,host).origin!==host)throw Error('Neplatná cesta k fotce.');
+  return url;
+}
+function remotePhoto(url){
+  return request(local(url),null,'photo').then(blob=>new Promise((resolve,reject)=>{
+    if(!/^image\/(webp|jpeg|png)$/i.test(blob.type))return reject(Error('Chybný formát fotky.'));
+    const reader=new FileReader();
+    reader.onload=()=>{known.set(reader.result,url);resolve(reader.result);};
+    reader.onerror=()=>reject(Error('Fotku se nepodařilo načíst.'));
+    reader.readAsDataURL(blob);
+  }));
+}
+async function mapPhotos(items,convert){
+  const pieces=[];
+  for(const p of items){
+    if(!p.src)throw Error('U šperku chybí základní fotografie.');
+    const src=await convert(p.src),art=p.art?await convert(p.art):'',variants={};
+    for(const theme of themes)if(p.variants?.[theme])variants[theme]=await convert(p.variants[theme]);
+    pieces.push({...p,src,art,variants});
+  }
+  return pieces;
+}
+function errorText(err){
+  if(err instanceof TypeError||err.name==='AbortError')return 'Spojení se serverem se přerušilo. Ověř stav webu před dalším pokusem.';
+  return err.message||'Nepodařilo se zpracovat kolekci.';
+}
+async function live(){
+  lock(true);
+  connection('Načítám zveřejněnou kolekci…');
+  try{
+    const entry=await request('/api/kolekce');
+    if(typeof entry.revision!=='string'||!entry.revision)throw Error('Chybí verze kolekce.');
+    const photos=new Map();
+    const pieces=await mapPhotos(entry.pieces,async url=>{
+      if(!photos.has(url)){
+        connection('Načítám fotografie · '+(photos.size+1));
+        photos.set(url,await remotePhoto(url));
+      }
+      return photos.get(url);
+    });
+    const result=validate({pieces,theme:entry.theme,version:1,media:starter.media});
+    load(result,'Online editor');
+    revision=entry.revision;
+    connection('Načtena aktuální kolekce.','', '/');
+  }catch(err){
+    revision='';
+    connection('Aktualizace je vypnutá. '+errorText(err)+' Můžeš pracovat s vlastní kopií.',true,'/editor');
+  }finally{lock(false);}
+}
+async function publish(){
+  if(!online){el('transfer').showModal();return;}
+  if(!revision||loading||pending||el('piece').open)return;
+  if(!confirm('Nahradit všechny šperky na živém webu touto kolekcí? Počet šperků je '+data.pieces.length+'. Zveřejní se i jejich fotky, ceny a vybraný motiv.'))return;
+  publishing=true;lock(true);
+  try{
+    const images=new Set();
+    await mapPhotos(data.pieces,src=>{if(!known.has(src))images.add(src);return src;});
+    let n=0;
+    for(const src of images){
+      connection('Nahrávám nové fotky · '+(++n)+' z '+images.size);
+      const comma=src.indexOf(',');
+      const type=src.slice(5,src.indexOf(';'));
+      const bytes=atob(src.slice(comma+1));
+      if(bytes.length>4*1024*1024)throw Error('Fotka je větší než 4 MB. Zkus ji vložit v menším rozlišení.');
+      const payload=Uint8Array.from(bytes,ch=>ch.charCodeAt(0));
+      const reply=await request('/api/fotka',payload,type);
+      known.set(src,local(reply.url));
+    }
+    const pieces=await mapPhotos(data.pieces,src=>known.get(src));
+    connection('Aktualizuji web…');
+    const result=await request('/api/kolekce',JSON.stringify({revision,theme:data.theme,pieces}));
+    if(typeof result.revision!=='string'||!result.revision)throw Error('Server nepotvrdil novou verzi. Ověř stav webu.');
+    revision=result.revision;dirty=false;
+    el('state').textContent='Zveřejněno';
+    el('state').classList.remove('gold');
+    status('Změny jsou na webu.');
+    connection('Web byl aktualizován.',false,'/');
+  }catch(err){
+    connection(errorText(err)+' Rozpracovanou kolekci máš pořád v editoru.',true,revision?'/':'/editor');
+  }finally{publishing=false;lock(false);}
+}
+el('publish').onclick=publish;
+load(data,'Lehká verze');
+if(online)live();
+</script>
+</body>
+</html>

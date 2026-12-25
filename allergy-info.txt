@@ -1,0 +1,35 @@
+;FFMETADATA1
+title=Proč některé léky na alergii uspávají?
+album=Pro Elen • Alergie
+track=3/4
+comment=Výuková animace pro Elen. Hlas Piper Kasandra / Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz • https://creativecommons.org/licenses/by/4.0/ • Česká řeč syntetizovaná pro film.
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=350
+title=Pyl, kýchání a ospalost
+[CHAPTER]
+TIMEBASE=1/24
+START=350
+END=760
+title=Jak se uvolní histamin?
+[CHAPTER]
+TIMEBASE=1/24
+START=760
+END=1151
+title=Proč nos svědí a otéká?
+[CHAPTER]
+TIMEBASE=1/24
+START=1151
+END=1573
+title=Dva stavy receptoru H1
+[CHAPTER]
+TIMEBASE=1/24
+START=1573
+END=1914
+title=Histamin a bdělost
+[CHAPTER]
+TIMEBASE=1/24
+START=1914
+END=2329
+title=Jak daleko se lék dostane?

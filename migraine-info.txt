@@ -1,0 +1,35 @@
+;FFMETADATA1
+title=Proč při migréně vadí světlo?
+album=Pro Elen • Migréna
+track=1/4
+comment=Výuková animace pro Elen. Hlas Piper Kasandra / Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz • https://creativecommons.org/licenses/by/4.0/ • Česká řeč syntetizovaná pro film.
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=355
+title=Když vadí i světlo
+[CHAPTER]
+TIMEBASE=1/24
+START=355
+END=686
+title=Klikatá čára v zorném poli
+[CHAPTER]
+TIMEBASE=1/24
+START=686
+END=1085
+title=Odkud jde signál bolesti?
+[CHAPTER]
+TIMEBASE=1/24
+START=1085
+END=1463
+title=Sumatriptan tlumí přenos
+[CHAPTER]
+TIMEBASE=1/24
+START=1463
+END=1812
+title=Cévy kolem srdce
+[CHAPTER]
+TIMEBASE=1/24
+START=1812
+END=2248
+title=Rimegepant obsadí receptor

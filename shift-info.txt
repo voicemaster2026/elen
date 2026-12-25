@@ -1,0 +1,35 @@
+;FFMETADATA1
+title=Jak se ozvat na směně
+album=Pro Elen • Sebevědomí na směně
+track=4/4
+comment=Výuková animace pro Elen. Hlas Piper Kasandra / Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz • https://creativecommons.org/licenses/by/4.0/ • Česká řeč syntetizovaná pro film.
+[CHAPTER]
+TIMEBASE=1/24
+START=0
+END=380
+title=Na konci první směny
+[CHAPTER]
+TIMEBASE=1/24
+START=380
+END=743
+title=Prázdný řádek při předání
+[CHAPTER]
+TIMEBASE=1/24
+START=743
+END=1125
+title=Zkus to říct nahlas
+[CHAPTER]
+TIMEBASE=1/24
+START=1125
+END=1519
+title=Co opravdu zaznělo?
+[CHAPTER]
+TIMEBASE=1/24
+START=1519
+END=1931
+title=Jak si nastavit hranici
+[CHAPTER]
+TIMEBASE=1/24
+START=1931
+END=2341
+title=Tři věty po směně
