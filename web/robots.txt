@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mezi-uzly-elen.suedeearth256.chatgpt.site/sitemap.xml
